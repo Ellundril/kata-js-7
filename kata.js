@@ -63,10 +63,8 @@ export function compterParStatut(objets) {
 
     {},
   );
-  console.log(result);
+  return result;
 }
-
-compterParStatut(objets);
 
 // ─── BONUS B ─── Renvoie les objets triés du plus cher au moins cher,
 //                 SANS modifier le tableau d'origine.
