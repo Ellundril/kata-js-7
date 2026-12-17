@@ -68,4 +68,8 @@ export function compterParStatut(objets) {
 
 // ─── BONUS B ─── Renvoie les objets triés du plus cher au moins cher,
 //                 SANS modifier le tableau d'origine.
-export function trierParPrix(objets) {}
+export function trierParPrix(objets) {
+  const objetsTriés = [...objets];
+  objetsTriés.sort((a, b) => b.prix - a.prix);
+  return objetsTriés;
+}
