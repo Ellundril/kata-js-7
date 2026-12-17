@@ -36,7 +36,17 @@ export function trouverParId(objets, id) {
 trouverParId(objets, 4);
 
 // ─── 4 ─── Renvoie le poids total de tous les objets, arrondi à une décimale.
-export function poidsTotal(objets) {}
+export function poidsTotal(objets) {
+  if (objets.length === 0) {
+    return 0;
+  } else {
+    const poidsTotal = objets.reduce(
+      (sommePoids, poidsObjet) => sommePoids + poidsObjet.poidsKg,
+      0,
+    );
+    return Math.floor(poidsTotal * 10) / 10;
+  }
+}
 
 // ─── BONUS A ─── Renvoie un objet qui compte les objets par statut.
 //                 Forme attendue : { en_rayon: 3, vendu: 3, ... }
