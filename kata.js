@@ -12,7 +12,13 @@ export function listerLibelles(objets) {
 }
 
 // ─── 2 ─── Renvoie les objets dont le statut correspond à celui demandé.
-export function filtrerParStatut(objets, statut) {}
+export function filtrerParStatut(objets, statut) {
+  return objets.filter((objet) => {
+    if (objet.statut === statut) {
+      return objet;
+    }
+  });
+}
 
 // ─── 3 ─── Renvoie l'objet qui porte cet id.
 //           S'il n'existe pas, renvoie null.
