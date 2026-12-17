@@ -6,6 +6,8 @@
    Ne modifie ni donnees.js, ni kata.test.js.
    ═══════════════════════════════════════════════════════════ */
 
+import { objets } from "./donnees.js";
+
 // ─── 1 ─── Renvoie un tableau contenant seulement les libellés des objets.
 export function listerLibelles(objets) {
   return objets.map((objet) => objet.libelle);
@@ -22,7 +24,16 @@ export function filtrerParStatut(objets, statut) {
 
 // ─── 3 ─── Renvoie l'objet qui porte cet id.
 //           S'il n'existe pas, renvoie null.
-export function trouverParId(objets, id) {}
+export function trouverParId(objets, id) {
+  const objetTrouve = objets.find((objet) => objet.id === id);
+  if (objetTrouve !== undefined) {
+    return objetTrouve;
+  } else {
+    return null;
+  }
+}
+
+trouverParId(objets, 4);
 
 // ─── 4 ─── Renvoie le poids total de tous les objets, arrondi à une décimale.
 export function poidsTotal(objets) {}
