@@ -50,7 +50,23 @@ export function poidsTotal(objets) {
 
 // ─── BONUS A ─── Renvoie un objet qui compte les objets par statut.
 //                 Forme attendue : { en_rayon: 3, vendu: 3, ... }
-export function compterParStatut(objets) {}
+export function compterParStatut(objets) {
+  const result = objets.reduce(
+    (acc, obj) => {
+      if (acc[obj.statut]) {
+        acc[obj.statut] = acc[obj.statut] + 1;
+      } else {
+        acc[obj.statut] = 1;
+      }
+      return acc;
+    },
+
+    {},
+  );
+  console.log(result);
+}
+
+compterParStatut(objets);
 
 // ─── BONUS B ─── Renvoie les objets triés du plus cher au moins cher,
 //                 SANS modifier le tableau d'origine.
